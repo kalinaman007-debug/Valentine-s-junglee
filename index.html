@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Be My Valentine 🐯</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+/* ---------- RESET ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- BODY ---------- */
+body {
+  overflow: hidden;
+  background: #1c2b1f;
+  font-family: "Georgia", serif;
+}
+
+/* ---------- SCENE ---------- */
+#scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(#2f5d3a, #1c2b1f);
+}
+
+/* ---------- JUNGLE LAYERS ---------- */
+.layer {
+  position: absolute;
+  width: 120%;
+  height: 60%;
+  left: -10%;
+}
+
+#canopy {
+  top: 0;
+  background: radial-gradient(circle at top, #4f8f5a, #2f5d3a);
+  animation: sway 8s ease-in-out infinite alternate;
+}
+
+#bushes {
+  bottom: 0;
+  background: radial-gradient(circle at bottom, #3f7a4b, #1c2b1f);
+  animation: sway 6s ease-in-out infinite alternate-reverse;
+}
+
+/* ---------- LEAF MOTION ---------- */
+@keyframes sway {
+  0% { transform: translateX(-10px); }
+  100% { transform: translateX(10px); }
+}
+
+/* ---------- TIGER ---------- */
+#tiger {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%) scale(0.3);
+  font-size: 8rem;
+  transition: transform 4s ease;
+}
+
+/* Walk forward */
+#tiger.walk {
+  transform: translateX(-50%) scale(1);
+}
+
+/* Smile */
+#tiger.smile {
+  content: "😺";
+}
+
+/* ---------- SPEECH BUBBLE ---------- */
+#bubble {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 40px;
+  font-size: 1.5rem;
+  display: none;
+}
+
+/* ---------- BUTTONS ---------- */
+#choices {
+  position: absolute;
+  bottom: 8%;
+  width: 100%;
+  display: none;
+  justify-content: center;
+  gap: 60px;
+}
+
+.choice {
+  cursor: pointer;
+  font-size: 2rem;
+  user-select: none;
+  transition: transform 0.3s;
+}
+
+.choice:hover {
+  transform: scale(1.2);
+}
+
+/* Flower blossom */
+#yes {
+  animation: bloom 2s infinite alternate;
+}
+
+@keyframes bloom {
+  from { transform: scale(1); }
+  to { transform: scale(1.2); }
+}
+
+/* Bird */
+#no {
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+/* ---------- FRUITS & BIRDS ---------- */
+.fruit, .bird {
+  position: absolute;
+  font-size: 2rem;
+}
+
+.fruit {
+  top: 10%;
+  animation: sway 5s infinite alternate;
+}
+
+.bird {
+  top: 20%;
+  animation: fly 6s infinite alternate;
+}
+
+@keyframes fly {
+  from { transform: translateX(-20px); }
+  to { transform: translateX(20px); }
+}
+</style>
+</head>
+
+<body>
+<div id="scene">
+
+  <!-- CANOPY -->
+  <div id="canopy" class="layer"></div>
+
+  <!-- FRUITS & BIRDS -->
+  <div class="fruit" style="left:20%">🍍</div>
+  <div class="fruit" style="left:70%">🍌</div>
+  <div class="bird" style="left:40%">🦜</div>
+
+  <!-- BUSHES -->
+  <div id="bushes" class="layer"></div>
+
+  <!-- TIGER -->
+  <div id="tiger">🐯</div>
+
+  <!-- SPEECH BUBBLE -->
+  <div id="bubble">Will you be my Valentine?</div>
+
+  <!-- CHOICES -->
+  <div id="choices">
+    <div id="yes" class="choice">🌺 Yes</div>
+    <div id="no" class="choice">🐦 No</div>
+  </div>
+
+</div>
+
+<script>
+/* ---------- SEQUENCE ---------- */
+const tiger = document.getElementById("tiger");
+const bubble = document.getElementById("bubble");
+const choices = document.getElementById("choices");
+const noBtn = document.getElementById("no");
+
+/* Tiger enters */
+setTimeout(() => {
+  tiger.classList.add("walk");
+}, 1500);
+
+/* Roar & question */
+setTimeout(() => {
+  bubble.style.display = "block";
+}, 5000);
+
+/* Show choices */
+setTimeout(() => {
+  choices.style.display = "flex";
+}, 6500);
+
+/* NO = tiger eats bird */
+noBtn.addEventListener("click", () => {
+  noBtn.style.opacity = 0;
+  noBtn.style.transform = "scale(0)";
+});
+
+/* YES = happy ending */
+document.getElementById("yes").addEventListener("click", () => {
+  bubble.innerHTML = "Best choice ❤️";
+  tiger.textContent = "😸";
+});
+</script>
+</body>
+</html>
